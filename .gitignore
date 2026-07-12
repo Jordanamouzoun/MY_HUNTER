@@ -1,0 +1,81 @@
+# ---------------------------------------------------------------------------
+# Build artifacts (C / Makefile)
+# ---------------------------------------------------------------------------
+build/
+*.o
+*.obj
+*.a
+*.la
+*.lo
+*.so
+*.so.*
+*.dylib
+*.dll
+*.out
+a.out
+*.elf
+
+# The compiled game binary (NAME = my_hunter in the Makefile)
+my_hunter
+
+# Debug symbols / intermediate
+*.d
+*.su
+*.idb
+*.pdb
+*.dSYM/
+
+# Code coverage
+*.gcno
+*.gcda
+*.gcov
+coverage/
+
+# Crash / debugging dumps
+core
+core.*
+vgcore.*
+
+# ---------------------------------------------------------------------------
+# Documentation site (VitePress / Node)
+# ---------------------------------------------------------------------------
+node_modules/
+docs/node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# ---------------------------------------------------------------------------
+# Environment / secrets
+# ---------------------------------------------------------------------------
+.env
+.env.*
+*.local
+
+# ---------------------------------------------------------------------------
+# OS noise
+# ---------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ---------------------------------------------------------------------------
+# Editors / IDEs
+# ---------------------------------------------------------------------------
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

@@ -1,0 +1,33 @@
+# =============================================================================
+#  Run my_hunter in a container with the host display forwarded.
+#
+#  Quick start (Linux / WSLg):
+#     docker context use default   # if a remote/SSH context is active
+#     xhost +local:                # allow local containers to reach your X server
+#     docker compose up --build
+#
+#  If you are not in the `docker` group you'll need `sudo docker compose ...`.
+#  Prefer `make docker` from the repo root: it pins the local context and adds
+#  sudo automatically when required.
+#
+#  On WSLg (Windows) DISPLAY is usually ":0" and the X socket already lives in
+#  /tmp/.X11-unix, so the display defaults below work out of the box.
+# =============================================================================
+services:
+  my_hunter:
+    build: .
+    image: my_hunter:latest
+    container_name: my_hunter
+    environment:
+      # Reuse the host DISPLAY (falls back to :0 if unset).
+      DISPLAY: ${DISPLAY:-:0}
+      # Route sound to the forwarded PulseAudio socket below. The image also
+      # sets ALSOFT_DRIVERS=pulse,alsa,null, so if there is no audio the game
+      # stays silent instead of flooding stderr with OpenAL errors.
+      PULSE_SERVER: unix:/tmp/pulse-native
+    volumes:
+      # Share the host X11 socket so the game window is visible.
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Forward audio on WSLg (harmless if the socket does not exist on your
+      # host; comment this out on a non-WSLg machine that has no such socket).
+      - /mnt/wslg/PulseServer:/tmp/pulse-native
